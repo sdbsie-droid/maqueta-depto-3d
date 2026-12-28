@@ -478,8 +478,8 @@ function stepWalk() {
   const f = Math.max(-1, Math.min(1, (keys.has('arrowup') || keys.has('w') ? 1 : 0) - (keys.has('arrowdown') || keys.has('s') ? 1 : 0) + touch.f));
   const t = (keys.has('arrowleft') ? 1 : 0) - (keys.has('arrowright') ? 1 : 0) + 0;
   const sd = (keys.has('d') ? 1 : 0) - (keys.has('a') ? 1 : 0) + touch.sx;
-  walking.yaw += t * 1.6 * dt - touch.lx * 2.3 * dt;
-  walking.pitch = Math.max(-1.3, Math.min(1.3, walking.pitch - touch.ly * 1.5 * dt));
+  walking.yaw += t * 1.6 * dt - touch.lx * 1.3 * dt;
+  walking.pitch = Math.max(-1.3, Math.min(1.3, walking.pitch - touch.ly * 1.0 * dt));
   const sp = 1.5 * run * dt, fx = -Math.sin(walking.yaw), fz = -Math.cos(walking.yaw);
   const mvx = (fx * f + -fz * sd) * sp, mvz = (fz * f + fx * sd) * sp;
   if (!blocked(walking.x + mvx, walking.z)) walking.x += mvx;
@@ -512,7 +512,7 @@ function makeStick(id, onMove) {
   el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
 }
 const dz = v => Math.abs(v) < 0.12 ? 0 : v;
-makeStick('stickL', (x, y) => { touch.sx = dz(x); touch.f = -dz(y); });     // arriba = avanzar, costados = desplazarse
+makeStick('stickL', (x, y) => { touch.sx = dz(x) * 0.67; touch.f = -dz(y) * 0.67; });     // arriba = avanzar, costados = desplazarse
 makeStick('stickR', (x, y) => { touch.lx = dz(x); touch.ly = dz(y); });     // mirar: giro y arriba/abajo
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();

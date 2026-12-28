@@ -9,7 +9,7 @@ Recorrido 3D interactivo de un departamento de 1 dormitorio, armado con three.js
 - **Caminar por adentro:** recorrido a la altura de los ojos.
   - Compu: flechas (o W/S) para avanzar, A/D de costado, Shift para correr, arrastrar el mouse para mirar, Esc para salir.
   - Celular: joystick izquierdo para moverse y derecho para mirar.
-- Botones de ambiente: Entrada, Living, Cocina, Dormitorio, Baño, Balcón.
+- Menú "Ambientes" (arriba a la derecha): Vista general, Entrada, Living, Cocina, Dormitorio, Baño y Balcón.
 
 ## Cómo se reconstruye
 ```
