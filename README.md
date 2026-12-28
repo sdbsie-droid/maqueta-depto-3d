@@ -2,7 +2,7 @@
 
 Recorrido 3D interactivo de un departamento de 1 dormitorio, armado con three.js a partir del plano y de fotos del inmueble.
 
-**Resultado:** `maqueta-depto.html` — un solo archivo, funciona sin internet (doble clic para abrirlo).
+**Resultado:** `maqueta-depto.html` (y su copia `index.html` para GitHub Pages) — un solo archivo, funciona sin internet.
 
 ## Cómo se usa
 - **Vista general:** el plano en 3D sin techo. Arrastrar para girar, rueda o pellizco para zoom.
