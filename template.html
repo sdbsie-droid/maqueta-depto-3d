@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Maqueta 3D · SD Propiedades</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#dfe6ee;font-family:"Segoe UI",Arial,sans-serif;touch-action:none}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+  #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#dfe6ee;color:#333;font-size:20px;letter-spacing:3px;z-index:9}
+  header{position:fixed;left:16px;top:14px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6);pointer-events:none}
+  header small{display:block;font-size:12px;letter-spacing:5px;font-weight:700}
+  header b{font-size:24px;letter-spacing:1px;font-weight:800}
+  nav{position:fixed;left:0;right:0;bottom:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 10px}
+  button{font:600 14px "Segoe UI",Arial,sans-serif;border:0;border-radius:22px;padding:10px 16px;background:rgba(255,255,255,.93);color:#222;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+  button.main{background:#d6001c;color:#fff}
+  .rooms{display:none;gap:8px;flex-wrap:wrap;justify-content:center}
+  #exitwalk{display:none}
+  #help,#whelp{position:fixed;right:14px;top:16px;color:#fff;font-size:12px;text-align:right;text-shadow:0 2px 8px rgba(0,0,0,.65);pointer-events:none;line-height:1.5}
+  #whelp,#pad{display:none}
+  body.walking .rooms{display:flex} body.walking #walk,body.walking #general{display:none} body.walking #exitwalk{display:block}
+  body.walking #help{display:none} body.walking #whelp{display:block} 
+  .stick{position:fixed;bottom:196px;width:132px;height:132px;border-radius:50%;background:rgba(40,40,40,.22);border:2px solid rgba(255,255,255,.9);box-shadow:0 2px 12px rgba(0,0,0,.3);touch-action:none;display:none;user-select:none;-webkit-user-select:none}
+  .stick i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.35);pointer-events:none}
+  .stick em{position:absolute;left:0;right:0;top:-22px;text-align:center;font:600 11px "Segoe UI",Arial,sans-serif;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.8);font-style:normal;pointer-events:none}
+  #stickL{left:18px} #stickR{right:18px}
+  body.walking.touchui .stick{display:block} body.touchui #whelp{display:none!important}
+</style>
+</head>
+<body>
+<div id="loading">CARGANDO MAQUETA…</div>
+<canvas id="gl"></canvas>
+<header><small>SD PROPIEDADES</small><b>Recorrido 3D del departamento</b></header>
+<div id="help">Arrastrá: girar<br>Rueda / pellizco: zoom<br>Clic derecho o 2 dedos: mover</div>
+<div id="whelp">↑ ↓ avanzar · ← → girar<br>A / D: de costado · Shift: correr<br>Arrastrá: mirar · Esc: vista general</div>
+<div class="stick" id="stickL"><em>MOVERSE</em><i></i></div><div class="stick" id="stickR"><em>MIRAR</em><i></i></div>
+<nav>
+  <button class="main" id="walk">🚶 Caminar por adentro</button>
+  <button id="general">Vista general</button>
+  <div class="rooms">
+    <button data-spot="entrada">Entrada</button><button data-spot="living">Living</button><button data-spot="cocina">Cocina</button>
+    <button data-spot="dormitorio">Dormitorio</button><button data-spot="bano">Baño</button><button data-spot="balcon">Balcón</button>
+  </div>
+  <button id="exitwalk" class="main">⬆ Vista general</button>
+</nav>
+<script>/*BUNDLE*/</script>
+</body>
+</html>
